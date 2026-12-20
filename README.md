@@ -1,36 +1,17 @@
 <div align="center">
 
+<h1>KoraGuard 3D — Global Winter Fog-Wall &amp; Black-Ice Radar</h1>
+<p><em>Hands-Free Winter Highway Safety Copilot powered by AWS Strands Agents &amp; 3D Globe Telemetry</em></p>
 
-
-\# 🌫️ KoraGuard 3D — Global Winter Fog-Wall \& Black-Ice Radar 🌍
-
-
-
-\### \*Hands-Free Winter Highway Safety Copilot powered by AWS Strands Agents \& 3D Globe Telemetry\*
-
-
-
-\[\[https://img.shields.io/badge/AWS-Strands%20Agents%20SDK-FF9900?style=for-the-badge\&logo=amazonaws\&logoColor=white]](https://strandsagents.com/)
-
-\[\[https://img.shields.io/badge/3D%20Globe-MapLibre%20GL%20v5-38BDF8?style=for-the-badge\&logo=mapbox\&logoColor=white]](https://maplibre.org/)
-
-\[\[https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge\&logo=fastapi\&logoColor=white]](https://fastapi.tiangolo.com/)
-
-\[\[https://img.shields.io/badge/Weather-Open--Meteo%20Live-2563EB?style=for-the-badge]](https://open-meteo.com/)
-
-\[\[https://img.shields.io/badge/WeMakeDevs-AWS%20Winter%20Hacks%202026-A855F7?style=for-the-badge]](https://www.wemakedevs.org/aws/winter)
-
-
-
-<br />
-
-
-
-<!-- Add your Canva banner or main 3D Globe screenshot in assets/globe-view.png -->
+<p>
+  <a href="https://strandsagents.com/"><img src="https://img.shields.io/badge/AWS-Strands%20Agents%20SDK-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" alt="AWS Strands Agents" /></a>
+  <a href="https://maplibre.org/"><img src="https://img.shields.io/badge/3D%20Globe-MapLibre%20GL%20v5-38BDF8?style=for-the-badge&logo=mapbox&logoColor=white" alt="MapLibre 3D Globe" /></a>
+  <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" /></a>
+  <a href="https://open-meteo.com/"><img src="https://img.shields.io/badge/Weather-Open--Meteo%20Live-2563EB?style=for-the-badge" alt="Open-Meteo" /></a>
+  <a href="https://www.wemakedevs.org/aws/winter"><img src="https://img.shields.io/badge/WeMakeDevs-AWS%20Winter%20Hacks%202026-A855F7?style=for-the-badge" alt="WeMakeDevs Winter Hacks" /></a>
+</p>
 
 <img src="./assets/globe-view.png" alt="KoraGuard 3D Global Fog Radar" width="100%" />
-
-
 
 </div>
 
