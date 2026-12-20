@@ -68,7 +68,6 @@ flowchart LR
     SA -->|Tool 3| T3["log_fog_report + 20m TTL"]
     T3 --> DB[("Active Hazard Store + 10km Haversine")]
     DB -->|Safe Speed + Spoken Alert| FE
-
 ---
 ## System Requirements &amp; Prerequisites
 
