@@ -15,113 +15,55 @@
 
 </div>
 
+---
 
+## The Winter Problem
 
-\---
+Every winter, sudden **20-meter zero-visibility fog walls** and **black-ice patches** on major expressways (Yamuna Expressway, NH-44, Himalayan hill roads, and winter motorways worldwide) trigger multi-vehicle pileups.
 
+- **Standard map apps react too late** — they turn red only *after* a crash creates traffic.
+- **Static weather apps miss hyperlocal pockets** — fog walls shift every 15–20 minutes.
+- **Drivers cannot type while driving** in near-zero visibility.
 
+---
 
-\## 🚨 The Winter Problem
-
-
-
-Every winter, sudden \*\*20-meter zero-visibility fog walls\*\* and \*\*black-ice patches\*\* on major expressways (Yamuna Expressway, NH-44, Himalayan hill roads, and winter motorways worldwide) trigger deadly multi-vehicle pileups.
-
-
-
-\- ❌ \*\*Standard map apps react too late\*\* — they turn red only \*after\* a crash creates traffic.
-
-\- ❌ \*\*Static weather apps miss hyperlocal pockets\*\* — fog walls shift every 15–20 minutes.
-
-\- ❌ \*\*Drivers cannot type while driving\*\* in near-zero visibility.
-
-
-
-\---
-
-
-
-\## ✨ What KoraGuard 3D Does
-
-
+## What KoraGuard 3D Does
 
 | Feature | How It Helps Drivers in Winter |
-
 | :--- | :--- |
+| **Google-Earth 3D Globe to Street Zoom** | Start at a 3D Earth view and smoothly fly down to tilted highway/street level anywhere worldwide. |
+| **Hands-Free Voice Reporting** | Tap once, speak any city or highway hazard (Web Speech API), and hear spoken safe-speed guidance. |
+| **AWS Strands Autonomous Agent** | Parses natural voice reports, geocodes locations, checks live dew-point &amp; visibility, and logs hazards automatically. |
+| **20-Minute Auto-Expiring TTL** | Fog moves fast — every hazard shows a live ticking TTL countdown and auto-expires after 20 minutes. |
+| **10 km Multi-Driver Corroboration** | Uses Haversine distance matching so 2+ nearby reports automatically upgrade `UNVERIFIED` to `CONFIRMED`. |
 
-| 🌍 \*\*Google-Earth 3D Globe → Street Zoom\*\* | Start at a 3D Earth view and smoothly fly down to tilted highway/street level anywhere worldwide. |
+---
 
-| 🎙️ \*\*Hands-Free Voice Reporting\*\* | Tap once, speak any city or highway hazard (Web Speech API), and hear spoken safe-speed guidance. |
+## Visual Preview
 
-| 🤖 \*\*AWS Strands Autonomous Agent\*\* | Parses natural voice reports, geocodes locations, checks live dew-point \& visibility, and logs hazards automatically. |
-
-| ⏱️ \*\*20-Minute Auto-Expiring TTL\*\* | Fog moves fast — every hazard shows a live ticking TTL countdown and auto-expires after 20 minutes. |
-
-| ✅ \*\*10 km Multi-Driver Corroboration\*\* | Uses Haversine distance matching so 2+ nearby reports automatically upgrade `UNVERIFIED` → `CONFIRMED`. |
-
-
-
-\---
-
-
-
-\## 📸 Visual Preview
-
-
-
-| 🌍 3D Earth Globe \& Global HUD | 🛣️ Street-Level Fog Zoom \& Advisory |
-
+| 3D Earth Globe &amp; Global HUD | Street-Level Fog Zoom &amp; Advisory |
 | :---: | :---: |
-
 | <img src="./assets/globe-view.png" alt="3D Globe View" width="420" /> | <img src="./assets/street-zoom.png" alt="Street Level Zoom" width="420" /> |
 
+---
 
+## Where AWS Fits (AWS Strands Agents SDK)
 
-> 💡 \*Tip: Drop your two app screenshots inside `assets/globe-view.png` and `assets/street-zoom.png` before pushing so GitHub renders them right here!\*
+KoraGuard is built on the official open-source **AWS Strands Agents SDK** (`strands-agents`) as its autonomous reasoning and tool-calling engine (`backend/main.py`). The **AWS Strands Agent** orchestrates **3 custom `@tool` functions**:
 
+1. **`geocode_location(place_name)`** — Resolves spoken highway/city names worldwide via OpenStreetMap Nominatim.
+2. **`get_live_weather(lat, lng)`** — Pulls live visibility, temperature, humidity, and dew-point spread from Open-Meteo (`CLEAR` / `MODERATE` / `SEVERE`).
+3. **`log_fog_report(location_name, lat, lng, severity, note)`** — Stores the hazard with a 20-minute TTL and 10 km radius corroboration check.
 
-
-\---
-
-
-
-\## ☁️ Where AWS Fits (AWS Strands Agents SDK)
-
-
-
-KoraGuard is built on the official open-source \*\*AWS Strands Agents SDK\*\* (`strands-agents`) as its core tool-calling agent loop (`backend/main.py`). Instead of hardcoding rigid forms, the \*\*AWS Strands Agent\*\* autonomously orchestrates \*\*3 custom `@tool` functions\*\*:
-
-
-
-1\. \*\*`geocode\_location(place\_name)`\*\* — Resolves spoken highway/city names worldwide via OpenStreetMap Nominatim.
-
-2\. \*\*`get\_live\_weather(lat, lng)`\*\* — Pulls live visibility, temperature, humidity, and dew-point spread from Open-Meteo (`CLEAR` / `MODERATE` / `SEVERE`).
-
-3\. \*\*`log\_fog\_report(location\_name, lat, lng, severity, note)`\*\* — Stores the hazard with a 20-minute TTL and 10 km radius corroboration check.
-
-
-
-\### 🏗️ System Architecture
-
-
+### System Architecture
 
 ```mermaid
-
 flowchart LR
-
-&#x20;   U\[🎙️ Driver Voice / Click on 3D Globe] --> FE\[🌐 MapLibre 3D + Glass HUD]
-
-&#x20;   FE -->|POST /report| API\[⚡ FastAPI Server]
-
-&#x20;   API --> SA\[🤖 AWS Strands Agent SDK]
-
-&#x20;   SA -->|Tool 1| T1\[📍 geocode\_location]
-
-&#x20;   SA -->|Tool 2| T2\[🌡️ get\_live\_weather]
-
-&#x20;   SA -->|Tool 3| T3\[⏱️ log\_fog\_report + 20m TTL]
-
-&#x20;   T3 --> DB\[(📦 Active Hazard Store + 10km Haversine)]
-
-&#x20;   DB -->|Safe Speed + Spoken Alert| FE
-
+    U["Driver Voice / Click on 3D Globe"] --> FE["MapLibre 3D + Glass HUD"]
+    FE -->|POST /report| API["FastAPI Server"]
+    API --> SA["AWS Strands Agent SDK"]
+    SA -->|Tool 1| T1["geocode_location"]
+    SA -->|Tool 2| T2["get_live_weather"]
+    SA -->|Tool 3| T3["log_fog_report + 20m TTL"]
+    T3 --> DB[("Active Hazard Store + 10km Haversine")]
+    DB -->|Safe Speed + Spoken Alert| FE
