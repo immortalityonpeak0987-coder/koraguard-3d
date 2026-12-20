@@ -68,3 +68,48 @@ flowchart LR
     SA -->|Tool 3| T3["log_fog_report + 20m TTL"]
     T3 --> DB[("Active Hazard Store + 10km Haversine")]
     DB -->|Safe Speed + Spoken Alert| FE
+
+---
+
+## System Requirements &amp; Prerequisites
+
+| Requirement | Details |
+| :--- | :--- |
+| **OS** | Windows 10/11 (`start.bat`), macOS / Linux (`start.sh`) |
+| **Python** | Python **3.10+** with `pip` |
+| **Browser** | **Google Chrome** or **Microsoft Edge** (WebGL + Web Speech API) |
+| **API Key (Free)** | Free **Gemini API Key** from [Google AI Studio](https://aistudio.google.com/apikey) (no AWS account/card needed) |
+
+---
+
+## Quickstart — How to Activate &amp; Run
+
+- **Windows (1-Click):** Clone repo and double-click **`start.bat`** (paste your free `GEMINI_API_KEY` on first run — auto-starts backend, frontend, and opens `http://127.0.0.1:3000`).
+- **macOS / Linux (1-Click):** Run `chmod +x start.sh && ./start.sh`.
+- **Manual:**
+  1. `cd backend && pip install -r requirements.txt` → set `GEMINI_API_KEY` → `uvicorn main:app --reload --port 8000`
+  2. `cd frontend && python -m http.server 3000` → open `http://127.0.0.1:3000`.
+
+---
+
+## Open-Source Credits &amp; Licenses
+
+- **AWS Strands Agents SDK** — Apache-2.0 (`strands-agents`)
+- **MapLibre GL JS v5** — BSD-3-Clause
+- **FastAPI &amp; Uvicorn** — MIT / BSD-3-Clause
+- **OpenFreeMap &amp; OpenStreetMap Nominatim** — OpenStreetMap Data (ODbL)
+- **Open-Meteo Weather API** — CC-BY-4.0
+
+---
+
+## AI Tools Disclosure
+
+Per **WeMakeDevs × AWS Winter Hacks** rules:
+- **AWS Strands Agents SDK** (`strands-agents[gemini]`) — Runtime AI agent orchestration and tool calling (powered by Gemini 2.5 Flash).
+- **Gemini** — Used during the hackathon for architecture planning, code scaffolding, debugging, and documentation.
+
+---
+
+## License
+
+Licensed under the **MIT License** — see [LICENSE](./LICENSE).
