@@ -34,7 +34,7 @@ Every winter, sudden **20-meter zero-visibility fog walls** and **black-ice patc
 | :--- | :--- |
 | **Google-Earth 3D Globe to Street Zoom** | Start at a 3D Earth view and smoothly fly down to tilted highway/street level anywhere worldwide. |
 | **Hands-Free Voice Reporting** | Tap once, speak any city or highway hazard (Web Speech API), and hear spoken safe-speed guidance. |
-| **AWS Strands Autonomous Agent** | Parses natural voice reports, geocodes locations, checks live dew-point &amp; visibility, and logs hazards automatically. |
+| **AWS Strands Autonomous Agent** | Parses natural voice reports, geocodes locations, checks live dew-point & visibility, and logs hazards automatically. |
 | **20-Minute Auto-Expiring TTL** | Fog moves fast — every hazard shows a live ticking TTL countdown and auto-expires after 20 minutes. |
 | **10 km Multi-Driver Corroboration** | Uses Haversine distance matching so 2+ nearby reports automatically upgrade `UNVERIFIED` to `CONFIRMED`. |
 
@@ -42,7 +42,7 @@ Every winter, sudden **20-meter zero-visibility fog walls** and **black-ice patc
 
 ## Visual Preview
 
-| 3D Earth Globe &amp; Global HUD | Street-Level Fog Zoom &amp; Advisory |
+| 3D Earth Globe & Global HUD | Street-Level Fog Zoom & Advisory |
 | :---: | :---: |
 | <img src="./assets/globe-view.png" alt="3D Globe View" width="420" /> | <img src="./assets/street-zoom.png" alt="Street Level Zoom" width="420" /> |
 
@@ -68,35 +68,128 @@ flowchart LR
     SA -->|Tool 3| T3["log_fog_report + 20m TTL"]
     T3 --> DB[("Active Hazard Store + 10km Haversine")]
     DB -->|Safe Speed + Spoken Alert| FE
+```
+
+### Live Agent Execution Flow
+
+```mermaid
+sequenceDiagram
+    actor Driver
+    participant UI as KoraGuard 3D UI
+    participant Strands as AWS Strands Agent
+    participant Tools as Geo + Weather + TTL Store
+
+    Driver->>UI: Speaks "Zero visibility fog in Mathura"
+    UI->>Strands: POST /report (transcript)
+    Strands->>Tools: geocode_location("Mathura, India")
+    Strands->>Tools: get_live_weather(lat, lng)
+    Strands->>Tools: log_fog_report(severity, 20m TTL)
+    Tools-->>Strands: CONFIRMED / UNVERIFIED + Fog Risk
+    Strands-->>UI: Spoken Safe Speed (30 km/h) + Coordinates
+    UI->>Driver: 3D Fly-To Street Zoom + Voice Alert
+```
+
 ---
-## System Requirements &amp; Prerequisites
+
+## System Requirements & Prerequisites
 
 | Requirement | Details |
 | :--- | :--- |
-| **OS** | Windows 10/11 (`start.bat`), macOS / Linux (`start.sh`) |
-| **Python** | Python **3.10+** with `pip` |
-| **Browser** | **Google Chrome** or **Microsoft Edge** (WebGL + Web Speech API) |
-| **API Key (Free)** | Free **Gemini API Key** from [Google AI Studio](https://aistudio.google.com/apikey) (no AWS account/card needed) |
+| **Operating System** | Windows 10/11 (`start.bat`), macOS or Linux (`start.sh`) |
+| **Python** | Python **3.10 or higher** with `pip` installed ([Download Python](https://www.python.org/downloads/)) |
+| **Browser** | **Google Chrome** or **Microsoft Edge** (WebGL enabled for 3D Globe + Web Speech API for voice) |
+| **API Key (Free)** | Free **Gemini API Key** from [Google AI Studio](https://aistudio.google.com/apikey) (no credit card or AWS account required) |
+| **Internet & Mic** | Active internet for Open-Meteo weather & OpenFreeMap 3D tiles; mic optional (text & presets also work) |
 
 ---
 
-## Quickstart — How to Activate &amp; Run
+## Quickstart — How to Activate & Run
 
-- **Windows (1-Click):** Clone repo and double-click **`start.bat`** (paste your free `GEMINI_API_KEY` on first run — auto-starts backend, frontend, and opens `http://127.0.0.1:3000`).
-- **macOS / Linux (1-Click):** Run `chmod +x start.sh && ./start.sh`.
-- **Manual:**
-  1. `cd backend && pip install -r requirements.txt` → set `GEMINI_API_KEY` → `uvicorn main:app --reload --port 8000`
-  2. `cd frontend && python -m http.server 3000` → open `http://127.0.0.1:3000`.
+### Option 1: 1-Click Auto-Launch on Windows (`start.bat`)
+
+1. **Clone the repository:**
+   ```powershell
+   git clone [https://github.com/immortalityonpeak0987-coder/koraguard-3d.git](https://github.com/immortalityonpeak0987-coder/koraguard-3d.git)
+   cd koraguard-3d
+   ```
+2. **Double-click `start.bat`** (or run `.\start.bat` in PowerShell).
+3. On the first run, paste your free **Google AI Studio `GEMINI_API_KEY`** when prompted (saved locally in `.env`, which is git-ignored).
+4. `start.bat` automatically installs dependencies, launches the **AWS Strands Backend** (`:8000`), starts the **3D Globe Frontend** (`:3000`), and opens **`http://127.0.0.1:3000`** in your browser.
+
+### Option 2: 1-Click Auto-Launch on macOS / Linux (`start.sh`)
+
+```bash
+git clone [https://github.com/immortalityonpeak0987-coder/koraguard-3d.git](https://github.com/immortalityonpeak0987-coder/koraguard-3d.git)
+cd koraguard-3d
+chmod +x start.sh
+./start.sh
+```
+
+### Option 3: Manual Setup (Any OS)
+
+<details>
+<summary><b>Click to expand Manual Setup Commands</b></summary>
+
+**Terminal 1 — Start AWS Strands Agent Backend:**
+```bash
+cd backend
+pip install -r requirements.txt
+
+# Windows PowerShell:
+$env:GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
+# macOS / Linux:
+export GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
+
+uvicorn main:app --reload --port 8000
+```
+
+**Terminal 2 — Start 3D Globe Frontend:**
+```bash
+cd frontend
+python -m http.server 3000
+```
+Open **`http://127.0.0.1:3000`** in Chrome or Edge.
+</details>
+
+<details>
+<summary><b>Project Structure &amp; API Endpoints</b></summary>
+
+```text
+koraguard-3d/
+├── start.bat                # 1-click Windows launcher
+├── start.sh                 # 1-click macOS / Linux launcher
+├── LICENSE                  # MIT License
+├── assets/
+│   ├── globe-view.png       # 3D Earth overview screenshot
+│   └── street-zoom.png      # Street-level zoom & alert screenshot
+├── backend/
+│   ├── main.py              # AWS Strands Agent + 3 @tools + FastAPI
+│   └── requirements.txt     # Python dependencies
+├── frontend/
+│   └── index.html           # MapLibre 3D Globe + Glass HUD + Web Speech API
+└── README.md
+```
+
+- `GET /status?lat={lat}&lng={lng}` — Live Open-Meteo fog telemetry, safe speed, and active non-expired TTL hazards.
+- `POST /report` — Accepts `{ "transcript": "..." }`, runs the **AWS Strands Agent**, and returns the spoken safety alert + updated radar state.
+</details>
+
+### Quick Troubleshooting
+- **Voice button not responding?** Use **Chrome or Edge** and allow microphone permission, or use the text box / one-click presets.
+- **`Backend not reachable` banner?** Check that the Backend window (`uvicorn` on port `8000`) is running without errors.
+- **Want to change API key?** Delete `.env` locally and run `start.bat` (or `./start.sh`) again.
 
 ---
 
-## Open-Source Credits &amp; Licenses
+## Open-Source Credits & Licenses
 
-- **AWS Strands Agents SDK** — Apache-2.0 (`strands-agents`)
-- **MapLibre GL JS v5** — BSD-3-Clause
-- **FastAPI &amp; Uvicorn** — MIT / BSD-3-Clause
-- **OpenFreeMap &amp; OpenStreetMap Nominatim** — OpenStreetMap Data (ODbL)
-- **Open-Meteo Weather API** — CC-BY-4.0
+All third-party libraries and public APIs used in KoraGuard 3D are open-source or free-tier permissive services:
+
+- **AWS Strands Agents SDK** — Apache-2.0 License (`strands-agents`)
+- **MapLibre GL JS v5** — BSD-3-Clause License
+- **FastAPI & Uvicorn** — MIT / BSD-3-Clause Licenses
+- **OpenFreeMap & OpenStreetMap Nominatim** — OpenStreetMap Data (ODbL)
+- **Open-Meteo Weather API** — CC-BY-4.0 (Non-commercial / Open Data)
 
 ---
 
@@ -104,10 +197,14 @@ flowchart LR
 
 Per **WeMakeDevs × AWS Winter Hacks** rules:
 - **AWS Strands Agents SDK** (`strands-agents[gemini]`) — Runtime AI agent orchestration and tool calling (powered by Gemini 2.5 Flash).
-- **Gemini** — Used during the hackathon for architecture planning, code scaffolding, debugging, and documentation.
+- **Gemini** — Used during the hackathon for architecture planning, code generation, debugging, and documentation.
 
 ---
 
 ## License
 
-Licensed under the **MIT License** — see [LICENSE](./LICENSE).
+This project is licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for details.
+
+<div align="center">
+Built for <b>WeMakeDevs × AWS Winter Hacks 2026</b>
+</div>
