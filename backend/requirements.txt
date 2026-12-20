@@ -1,0 +1,4 @@
+﻿strands-agents[gemini]
+fastapi
+uvicorn
+requests
