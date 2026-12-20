@@ -70,7 +70,6 @@ flowchart LR
     DB -->|Safe Speed + Spoken Alert| FE
 
 ---
-
 ## System Requirements &amp; Prerequisites
 
 | Requirement | Details |
