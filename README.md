@@ -206,5 +206,5 @@ Per **WeMakeDevs × AWS Winter Hacks** rules:
 This project is licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for details.
 
 <div align="center">
-Built for <b>WeMakeDevs × AWS Winter Hacks 2026</b>
+Built for <b>WeMakeDevs × AWS Winter Hacks 2026 by Team Northwind Builders</b>
 </div>
