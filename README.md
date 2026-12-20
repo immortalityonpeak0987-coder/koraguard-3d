@@ -9,6 +9,7 @@
   <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" /></a>
   <a href="https://open-meteo.com/"><img src="https://img.shields.io/badge/Weather-Open--Meteo%20Live-2563EB?style=for-the-badge" alt="Open-Meteo" /></a>
   <a href="https://www.wemakedevs.org/aws/winter"><img src="https://img.shields.io/badge/WeMakeDevs-AWS%20Winter%20Hacks%202026-A855F7?style=for-the-badge" alt="WeMakeDevs Winter Hacks" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge" alt="MIT License" /></a>
 </p>
 
 <img src="./assets/globe-view.png" alt="KoraGuard 3D Global Fog Radar" width="100%" />
@@ -19,7 +20,7 @@
 
 ## The Winter Problem
 
-Every winter, sudden **20-meter zero-visibility fog walls** and **black-ice patches** on major expressways (Yamuna Expressway, NH-44, Himalayan hill roads, and winter motorways worldwide) trigger multi-vehicle pileups.
+Every winter, sudden **20-meter zero-visibility fog walls** and **black-ice patches** on major expressways (Yamuna Expressway, NH-44, Himalayan hill roads, and winter motorways worldwide) trigger deadly multi-vehicle pileups.
 
 - **Standard map apps react too late** — they turn red only *after* a crash creates traffic.
 - **Static weather apps miss hyperlocal pockets** — fog walls shift every 15–20 minutes.
